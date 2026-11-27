@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>O Incidente do Leite 🥛</title>
+<title>O Incidente do Leite Chocolatado 🍫</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Gochi+Hand&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
 <div id="wrap"><canvas id="c"></canvas></div>
 <div id="rot">📱 Roda o telemóvel para ver maior</div>
 <div id="intro" class="ov">
-  <h1>O INCIDENTE<br>DO LEITE 🥛</h1>
+  <h1>O INCIDENTE DO<br>LEITE CHOCOLATADO 🍫</h1>
   <p>Cozinha da Bia · baseado em factos reais*</p>
   <button class="btn" id="start">▶ COMEÇAR</button>
   <p><small>*mais ou menos</small></p>
@@ -51,15 +51,15 @@ const CFG = {
     ['pedro', 'AI É?! ENTÃO VAIS VER DO QUE SOU CAPAZ!', 'armsUp', 'shout'],
     ['bia',   'Duvido muito...', 'hips', 'smug'],
   ],
-  leite1: 'VÊS ESTE LEITE?!',
-  leite2: 'Pedro... pousa o leite.',
+  leite1: 'VÊS ESTE LEITE CHOCOLATADO?!',
+  leite2: 'Pedro... pousa o leite chocolatado.',
   aimSay: 'Vais ver...',
   taunts: ['Isso é força?', 'Fraquinho...', 'Mais força, Pedro!', 'Nem para isso serves!', 'Ahah, coitado.'],
   grito:  'AAAAH! A MINHA COZINHA!',
   fetal:  'Não vales uma pissa... *snif*',
   mae:    'MAS O QUE É QUE SE PASSA NA MINHA COZINHA?!',
   titulo: 'PARABÉNS, BIA!',
-  sub:    'Que este ano tenha mais pissas e menos leite na parede 🥛',
+  sub:    'Que este ano tenha mais pissas e menos leite chocolatado na parede 🍫',
   bunting:'PARABÉNS BIA!'
 };
 
@@ -67,7 +67,8 @@ const CFG = {
 const W = 800, H = 600, FLOOR = 470, GROUND = 545;
 const INK = '#26232e', R = Math.PI / 180;
 const BL = '#F7CF45', BLD = '#C99A1A', BLM = '#F2D66A', BLMD = '#C7A33A';
-const TX = 100, TY = 300; // ponto de impacto na parede
+const TX = 100, TY = 300;
+const MILK = '#8a5536', MILK_SH = 'rgba(60,30,15,.5)'; // ponto de impacto na parede
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 let scale = 1, dpr = 1;
 
@@ -310,7 +311,7 @@ function drawFig(g, fig) {
     if (fig.hair === 'bia' || fig.hair === 'mae') { g.fillStyle = 'rgba(255,120,140,.35)'; g.beginPath(); g.arc(4 * fig.f + 10 * fig.f, 5, 3.5, 0, 7); g.fill(); }
     drawFace(g, fig.face, fig.f);
     hairFront(g, fig.hair, fig.f);
-    g.fillStyle = '#fff'; g.shadowColor = 'rgba(110,125,140,.6)'; g.shadowBlur = 2;
+    g.fillStyle = MILK; g.shadowColor = MILK_SH; g.shadowBlur = 2;
     fig.spots.forEach(sp => milkDot(g, sp.x, sp.y, sp.r)); g.shadowBlur = 0;
   });
   return p;
@@ -320,12 +321,12 @@ function drawFig(g, fig) {
 function drawCarton(g, x, y, s, rot, squash = 1) {
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s * squash);
   g.lineWidth = 2.2; g.strokeStyle = INK; g.lineJoin = 'round';
-  g.fillStyle = '#fff'; g.beginPath(); g.rect(-11, -10, 22, 26); g.fill(); g.stroke();
-  g.fillStyle = '#eef3fb'; g.beginPath(); g.moveTo(-11, -10); g.lineTo(-7, -19); g.lineTo(7, -19); g.lineTo(11, -10); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#6b3f26'; g.beginPath(); g.rect(-11, -10, 22, 26); g.fill(); g.stroke();
+  g.fillStyle = '#8a5536'; g.beginPath(); g.moveTo(-11, -10); g.lineTo(-7, -19); g.lineTo(7, -19); g.lineTo(11, -10); g.closePath(); g.fill(); g.stroke();
   g.fillStyle = '#ddd'; g.fillRect(-6, -22, 12, 3); g.strokeRect(-6, -22, 12, 3);
-  g.fillStyle = '#2F7DE1'; g.fillRect(-10, 1, 20, 9);
-  g.fillStyle = '#fff'; g.font = 'bold 6.5px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('LEITE', 0, 5.8);
-  g.fillStyle = INK; g.beginPath(); g.ellipse(-4, -4, 2.5, 1.8, 0, 0, 7); g.ellipse(4, -5, 2, 1.5, 0, 0, 7); g.fill();
+  g.fillStyle = '#F5D7A1'; g.fillRect(-10, 1, 20, 9);
+  g.fillStyle = '#5a3320'; g.font = 'bold 5.2px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('CHOCO', 0, 5.8);
+  g.fillStyle = '#F5D7A1'; g.font = 'bold 4px Arial'; g.fillText('LEITE', 0, -4);
   g.restore();
 }
 
@@ -433,7 +434,7 @@ function doThrow() {
   bubble = null; power = 1;
 }
 function splatAt(x, y, r, floor) {
-  mg.fillStyle = '#fff'; mg.shadowColor = 'rgba(110,125,140,.5)'; mg.shadowBlur = 3;
+  mg.fillStyle = MILK; mg.shadowColor = MILK_SH; mg.shadowBlur = 3;
   mg.beginPath();
   if (floor) mg.ellipse(x, y, r * 1.7, r * .6, 0, 0, 7); else mg.arc(x, y, r, 0, 7);
   mg.fill(); mg.shadowBlur = 0;
@@ -449,7 +450,7 @@ function impact() {
     parts.push({ x: TX + rnd(0, 10), y: TY + rnd(-12, 12), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 160, life: rnd(.2, 1.3), land: rnd(FLOOR + 8, H - 6), r: rnd(2, 7.5) });
   }
   for (let i = 0; i < 36; i++) { const a = rnd(0, Math.PI * 2), d = Math.random() * 50; splatAt(TX + Math.cos(a) * d * .8, TY + Math.sin(a) * d, rnd(7, 22)); }
-  mg.strokeStyle = '#fff'; mg.lineCap = 'round';
+  mg.strokeStyle = MILK; mg.lineCap = 'round';
   for (let i = 0; i < 16; i++) { const a = rnd(-160, 160) * R, l = rnd(50, 120); mg.lineWidth = rnd(5, 10); mg.beginPath(); mg.moveTo(TX, TY); mg.lineTo(TX + Math.cos(a) * l * .7 + 30, TY + Math.sin(a) * l); mg.stroke(); }
   for (let i = 0; i < 16; i++) { const y = TY + rnd(-25, 30); drips.push({ x: TX + rnd(-50, 55), y, len: 0, max: Math.min(FLOOR - 4 - y, rnd(60, 190)), sp: rnd(22, 60), r: rnd(2.5, 5.5) }); }
   const spotsFor = (n) => Array.from({ length: n }, () => ({ x: rnd(-14, 14), y: rnd(-14, 14), r: rnd(2.2, 4.5) }));
@@ -513,11 +514,11 @@ function update(dt) {
     if (dead) parts.splice(i, 1);
   }
   // escorrer
-  mg.fillStyle = '#fff';
+  mg.fillStyle = MILK;
   for (const d of drips) if (d.len < d.max) { d.len = Math.min(d.max, d.len + d.sp * dt); const r = d.r * (1 - d.len / d.max * .45); mg.beginPath(); mg.arc(d.x, d.y + d.len, r, 0, 7); mg.fill(); if (d.len >= d.max) { mg.beginPath(); mg.arc(d.x, d.y + d.len + 1, r + 1.4, 0, 7); mg.fill(); } }
   for (const s of screenSplats) if (s.len < s.max) s.len += dt * 14;
   // poça
-  if (puddleT >= 0 && puddleT < 4) { puddleT += dt; const e = clamp((puddleT - .4) / 3.2, 0, 1); if (e > 0) { mg.fillStyle = '#fff'; mg.beginPath(); mg.ellipse(TX + 25, FLOOR + 12, 20 + 130 * e, 4 + 15 * e, 0, 0, 7); mg.fill(); } }
+  if (puddleT >= 0 && puddleT < 4) { puddleT += dt; const e = clamp((puddleT - .4) / 3.2, 0, 1); if (e > 0) { mg.fillStyle = MILK; mg.beginPath(); mg.ellipse(TX + 25, FLOOR + 12, 20 + 130 * e, 4 + 15 * e, 0, 0, 7); mg.fill(); } }
   if (sfxText) sfxText.t += dt;
   shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt * 3);
   doorOpen += (doorTarget - doorOpen) * Math.min(1, dt * 7);
@@ -616,7 +617,7 @@ function drawEnd(g) {
   }
 }
 function drawSplatBlob(g, s) {
-  g.fillStyle = 'rgba(255,255,255,.95)'; g.shadowColor = 'rgba(100,115,130,.5)'; g.shadowBlur = 4;
+  g.fillStyle = 'rgba(138,85,54,.95)'; g.shadowColor = MILK_SH; g.shadowBlur = 4;
   g.beginPath(); g.arc(s.x, s.y, s.r * .75, 0, 7); s.blobs.forEach(b => { g.moveTo(s.x + b.dx + b.r, s.y + b.dy); g.arc(s.x + b.dx, s.y + b.dy, b.r, 0, 7); }); g.fill();
   g.fillRect(s.x - 4, s.y, 8, s.len); g.beginPath(); g.arc(s.x, s.y + s.len, 6, 0, 7); g.fill();
   g.shadowBlur = 0;
@@ -642,7 +643,7 @@ function draw() {
   if (carton.held) drawCarton(g, carton.x, carton.y, 1.4, figs.pedro.f * -.2);
   if (carton.fly) { const t = Math.min(1, carton.fly.t); drawCarton(g, carton.x, carton.y, lerp(1.4, 1.05, t), carton.fly.rot); }
   // partículas
-  g.fillStyle = '#fff'; g.strokeStyle = 'rgba(120,135,150,.6)'; g.lineWidth = 1;
+  g.fillStyle = MILK; g.strokeStyle = 'rgba(60,30,15,.6)'; g.lineWidth = 1;
   parts.forEach(q => { g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7); g.fill(); g.stroke(); });
   if (mode === 'aim') drawMeter(g);
   if (sfxText && sfxText.t < 2.2) {
@@ -650,7 +651,7 @@ function draw() {
     g.save(); g.globalAlpha = clamp(2.2 - t, 0, 1); g.translate(235, 195); g.rotate(-.13); g.scale(sc, sc);
     g.font = '104px Bangers, Impact'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.lineWidth = 14; g.strokeStyle = '#fff'; g.strokeText('SPLASH!', 0, 0); g.lineWidth = 4; g.strokeStyle = INK; g.strokeText('SPLASH!', 0, 0);
-    g.fillStyle = '#3D8BFF'; g.fillText('SPLASH!', 0, 0); g.restore();
+    g.fillStyle = MILK; g.fillText('SPLASH!', 0, 0); g.restore();
   }
   if (bubble) drawBubble(g, bubble);
   screenSplats.forEach(s => drawSplatBlob(g, s));
